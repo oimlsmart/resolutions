@@ -1,0 +1,95 @@
+name: Deploy to Cloudflare Pages
+
+# Cloudflare Pages deploy for the OIML SMART static estate. The existing
+# GitHub Pages deploy stays active until the DNS cutover is verified.
+# When CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not configured,
+# the publish step is skipped with a notice.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install poppler (pdftotext)
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+
+      - name: Validate resolution YAMLs (structural)
+        run: ruby scripts/validate_yaml.rb
+
+      - name: Validate meeting YAMLs (edoxen v2 schema)
+        run: |
+          bundle install
+          bundle exec edoxen validate-meetings 'edoxen-data/meetings/*.yaml'
+
+      - name: Validate resolution YAMLs (edoxen v2 schema)
+        run: bundle exec edoxen validate 'resolutions/*.yaml'
+
+      - name: Cross-check schema enum parity
+        run: bundle exec ruby scripts/check_schema_sync.rb
+
+      - name: Cross-check resolution ↔ meeting join
+        run: ruby scripts/check_meeting_join.rb
+
+      - name: Run Ruby specs
+        run: bundle exec rspec spec/
+
+      - name: Checkout the shell package (the chrome SSOT)
+        uses: actions/checkout@v7
+        with:
+          repository: oimlsmart/site-shell
+          path: vendor/site-shell
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: browser/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: browser
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        working-directory: browser
+        run: pnpm run build
+
+      - name: Cloudflare credentials check
+        env:
+          CF_CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        if: env.CF_CONFIGURED != 'true'
+        run: |
+          echo "::notice::Cloudflare Pages publish SKIPPED: CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets are not configured."
+
+      - name: Publish to Cloudflare Pages
+        env:
+          CF_CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        if: env.CF_CONFIGURED == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy browser/dist --project-name=resolutions
