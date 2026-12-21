@@ -8,7 +8,7 @@ actionTypeColors:
     bg: '#64748b'
     text: '#ffffff'
   accepts:
-    bg: '#16a34a'
+    bg: '#15803d'
     text: '#ffffff'
   acknowledges:
     bg: '#64748b'
@@ -17,7 +17,7 @@ actionTypeColors:
     bg: '#15803d'
     text: '#ffffff'
   agrees:
-    bg: '#16a34a'
+    bg: '#15803d'
     text: '#ffffff'
   appoints:
     bg: '#b45309'
@@ -32,7 +32,7 @@ actionTypeColors:
     bg: '#6d28d9'
     text: '#ffffff'
   assigns:
-    bg: '#d97706'
+    bg: '#b45309'
     text: '#ffffff'
   confirms:
     bg: '#166534'
