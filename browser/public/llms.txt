@@ -1,0 +1,16 @@
+# OIML Resolutions
+
+> OIML resolutions browser: CIML meeting resolutions and OIML Conference resolutions (CIML 39–60, Conference 12–17) in the Edoxen format.
+
+## Machine-readable
+
+- [Resolutions JSON](https://www.oimlsmart.org/resolutions/api/resolutions.json): all decisions with source file and meeting URN
+- [Meetings JSON](https://www.oimlsmart.org/resolutions/api/meetings.json): meeting index
+- [OpenAPI 3.1](https://www.oimlsmart.org/resolutions/openapi.json): static API description
+- [API catalogue](https://www.oimlsmart.org/docs/api-catalogue/): endpoints across the OIML SMART estate
+
+## Corpus
+
+- [English browser](https://www.oimlsmart.org/resolutions/en/): resolutions browser (EN)
+- [French browser](https://www.oimlsmart.org/resolutions/fr/): resolutions browser (FR)
+- [About](https://www.oimlsmart.org/resolutions/en/about/): corpus provenance and format

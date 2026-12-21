@@ -1,0 +1,4 @@
+Contact: https://www.oimlsmart.org/about/contact/
+Expires: 2027-12-31T23:59:59.000Z
+Canonical: https://www.oimlsmart.org/resolutions/.well-known/security.txt
+Preferred-Languages: en, fr

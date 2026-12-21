@@ -1,0 +1,16 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "Dataset",
+  "name": "OIML Resolutions Data and browser",
+  "description": "CIML meeting resolutions and OIML Conference resolutions in the Edoxen format, with the static JSON API and browser.",
+  "version": "0.1.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/oimlsmart/resolutions",
+  "url": "https://www.oimlsmart.org/resolutions/",
+  "author": {
+    "@type": "Organization",
+    "name": "OIML SMART"
+  },
+  "keywords": ["OIML", "resolutions", "CIML", "Conference", "legal metrology"],
+  "programmingLanguage": ["Astro", "TypeScript", "Ruby"]
+}

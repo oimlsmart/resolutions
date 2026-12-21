@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use the OIML resolutions corpus or browser, please cite it using the metadata below."
+type: dataset
+title: "OIML Resolutions Data and browser"
+abstract: "CIML meeting resolutions and OIML Conference resolutions in the Edoxen format, with the static JSON API and browser."
+authors:
+  - name: "OIML SMART"
+version: 0.1.0
+repository-code: "https://github.com/oimlsmart/resolutions"
+url: "https://www.oimlsmart.org/resolutions/"
+license: MIT
+keywords:
+  - OIML
+  - resolutions
+  - CIML
+  - Conference
+  - legal metrology
