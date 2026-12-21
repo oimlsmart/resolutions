@@ -1,0 +1,75 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OIML Resolutions API",
+    "version": "0.1.0",
+    "summary": "Static JSON API over the OIML resolutions corpus",
+    "description": "Build-time JSON endpoints for the OIML resolutions corpus (CIML and Conference decisions in the Edoxen format): the full resolutions list and the meeting index.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://www.oimlsmart.org/resolutions",
+      "description": "Front-door route"
+    }
+  ],
+  "paths": {
+    "/api/resolutions.json": {
+      "get": {
+        "operationId": "listResolutions",
+        "summary": "All OIML resolutions (CIML and Conference)",
+        "responses": {
+          "200": {
+            "description": "Resolutions envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["schema", "count", "resolutions"],
+                  "properties": {
+                    "schema": { "type": "string", "const": "oiml-resolutions-api/1" },
+                    "count": { "type": "integer" },
+                    "resolutions": {
+                      "type": "array",
+                      "items": { "type": "object" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meetings.json": {
+      "get": {
+        "operationId": "listMeetings",
+        "summary": "All OIML CIML and Conference meetings",
+        "responses": {
+          "200": {
+            "description": "Meetings envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["schema", "count", "meetings"],
+                  "properties": {
+                    "schema": { "type": "string", "const": "oiml-meetings-api/1" },
+                    "count": { "type": "integer" },
+                    "meetings": {
+                      "type": "array",
+                      "items": { "type": "object" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
