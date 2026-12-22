@@ -133,6 +133,9 @@ test("custom domain root falls back to the static site while API routes stay JSO
     assert.equal(res.status, 200);
     assert.match(res.headers.get("content-type"), /text\/html/);
     assert.equal(calls[0], "https://resolutions-evv.pages.dev/");
+    const sub = await fetchWorker(env2, "/en/");
+    assert.equal(sub.status, 200);
+    assert.equal(calls[1], "https://resolutions-evv.pages.dev/en/");
     const missing = await fetchJson(env2, "/v1/nope");
     assert.equal(missing.response.status, 404);
   } finally { globalThis.fetch = original; }

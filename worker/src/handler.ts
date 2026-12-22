@@ -177,9 +177,9 @@ export async function handleFetch(request: Request, env: Env): Promise<Response>
   }
 
   const url = new URL(request.url);
-  const rawPath = stripResolutionsPrefix(url.pathname).replace(/\/+$/, "") || "/";
+  const sitePath = stripResolutionsPrefix(url.pathname) || "/";
+  const rawPath = sitePath.replace(/\/+$/, "") || "/";
   let path = rawPath;
-  try { path = decodeURIComponent(rawPath); } catch { return errorResponse(400, "invalid_request", "Malformed URL encoding"); }
 
   try {
     if (path === "/healthz") {
@@ -274,7 +274,7 @@ export async function handleFetch(request: Request, env: Env): Promise<Response>
       const first = path.split("/").filter(Boolean)[0] ?? "";
       const apiFirst = ["v1", "mcp", "healthz", "openapi.json", ".well-known", "llms.txt"];
       if (!apiFirst.includes(first) && !first.startsWith("urn")) {
-        const upstreamUrl = new URL(`${path}${url.search}`, env.PAGES_ORIGIN);
+        const upstreamUrl = new URL(`${sitePath}${url.search}`, env.PAGES_ORIGIN);
         const headers = new Headers();
         const accept = request.headers.get("accept");
         if (accept) headers.set("accept", accept);
