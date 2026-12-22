@@ -7,11 +7,6 @@ workers_dev = true
 SITE_ORIGIN = "https://www.oimlsmart.org/resolutions"
 BROWSER_ORIGIN = "https://www.oimlsmart.org/resolutions"
 
-[[d1_databases]]
-binding = "DB"
-database_name = "oiml-resolutions"
-database_id = "9c20bbce-64f9-466a-a9b1-4a1ace415be7"
-
 routes = [
   { pattern = "resolutions.oimlsmart.org", custom_domain = true },
   { pattern = "oimlsmart.org/resolutions/v1/*", zone_name = "oimlsmart.org" },
@@ -29,3 +24,9 @@ routes = [
   { pattern = "www.oimlsmart.org/resolutions/llms.txt", zone_name = "oimlsmart.org" },
   { pattern = "www.oimlsmart.org/resolutions/urn/*", zone_name = "oimlsmart.org" },
 ]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "oiml-resolutions"
+database_id = "9c20bbce-64f9-466a-a9b1-4a1ace415be7"
+
