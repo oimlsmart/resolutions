@@ -122,3 +122,18 @@ test("discovery + editorial review + prefix routing", async () => {
   assert.equal(prefixed.response.status, 200);
   assert.equal(prefixed.body.resolutions.length, 1);
 });
+
+test("custom domain root falls back to the static site while API routes stay JSON", async () => {
+  const original = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url) => { calls.push(String(url)); return new Response("<html>Resolutions</html>", { status: 200, headers: { "content-type": "text/html" } }); };
+  try {
+    const env2 = { ...env, PAGES_ORIGIN: "https://resolutions-evv.pages.dev" };
+    const res = await fetchWorker(env2, "/");
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("content-type"), /text\/html/);
+    assert.equal(calls[0], "https://resolutions-evv.pages.dev/");
+    const missing = await fetchJson(env2, "/v1/nope");
+    assert.equal(missing.response.status, 404);
+  } finally { globalThis.fetch = original; }
+});

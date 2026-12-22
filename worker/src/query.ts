@@ -14,6 +14,7 @@ export interface Env {
   DB: SqlDatabase;
   SITE_ORIGIN?: string;
   BROWSER_ORIGIN?: string;
+  PAGES_ORIGIN?: string;
 }
 
 export interface ResolutionQuery {
