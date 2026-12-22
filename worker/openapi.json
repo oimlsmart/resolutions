@@ -1,0 +1,65 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OIML Resolutions API",
+    "version": "0.1.0",
+    "summary": "D1-backed read API over OIML CIML and Conference resolutions and meetings",
+    "description": "Search and fetch OIML resolutions and meetings with URN resolution, JSON-LD/Turtle content negotiation, editorial review checks and an MCP endpoint.",
+    "license": { "name": "MIT", "identifier": "MIT" }
+  },
+  "servers": [
+    { "url": "https://resolutions.oimlsmart.org", "description": "Resolutions Worker custom domain" },
+    { "url": "https://www.oimlsmart.org/resolutions", "description": "Front-door route" }
+  ],
+  "paths": {
+    "/healthz": { "get": { "operationId": "health", "summary": "Service health", "responses": { "200": { "description": "OK" } } } },
+    "/v1/resolutions": {
+      "get": {
+        "operationId": "listResolutions",
+        "summary": "Search, filter and facet resolutions",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "body", "in": "query", "schema": { "type": "string", "enum": ["ciml", "conference", "dc"] } },
+          { "name": "year", "in": "query", "schema": { "type": "integer" } },
+          { "name": "action", "in": "query", "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "schema": { "type": "string" } },
+          { "name": "meeting", "in": "query", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 200, "default": 25 } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer", "minimum": 0, "default": 0 } }
+        ],
+        "responses": { "200": { "description": "Filtered resolutions with facets" } }
+      }
+    },
+    "/v1/resolutions/{urn}": {
+      "get": {
+        "operationId": "getResolution",
+        "summary": "One resolution by URN or slug (JSON, JSON-LD or Turtle)",
+        "parameters": [
+          { "name": "urn", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "format", "in": "query", "schema": { "type": "string", "enum": ["json", "jsonld", "turtle"] } }
+        ],
+        "responses": { "200": { "description": "Resolution record" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/v1/meetings": {
+      "get": {
+        "operationId": "listMeetings",
+        "summary": "Search and facet meetings",
+        "responses": { "200": { "description": "Meetings list" } }
+      }
+    },
+    "/v1/meetings/{urn}": {
+      "get": {
+        "operationId": "getMeeting",
+        "summary": "One meeting with agenda, minutes, decisions and linked resolutions",
+        "parameters": [{ "name": "urn", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Meeting record" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/v1/editorial/review": { "get": { "operationId": "editorialReview", "summary": "Provenance and missing-field review queue", "responses": { "200": { "description": "Review counts and items" } } } },
+    "/mcp": { "post": { "operationId": "mcp", "summary": "MCP JSON-RPC endpoint (search_resolutions, get_resolution, get_meeting)", "responses": { "200": { "description": "JSON-RPC response" } } } },
+    "/urn/{urn}": { "get": { "operationId": "resolveUrn", "summary": "Resolve a resolution/meeting URN: content negotiation or 301 to the browser page", "responses": { "200": { "description": "Representation" }, "301": { "description": "Browser page" }, "404": { "description": "Not found" } } } },
+    "/openapi.json": { "get": { "operationId": "openapi", "summary": "This document", "responses": { "200": { "description": "OpenAPI 3.1" } } } },
+    "/.well-known/mcp": { "get": { "operationId": "mcpCard", "summary": "MCP server card", "responses": { "200": { "description": "Card" } } } }
+  }
+}

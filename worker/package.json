@@ -1,0 +1,11 @@
+{
+  "name": "oiml-resolutions-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker API for the OIML resolutions and meetings corpus",
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.mjs",
+    "ingest": "node scripts/ingest.mjs"
+  }
+}
