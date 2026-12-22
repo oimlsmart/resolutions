@@ -270,6 +270,21 @@ export async function handleFetch(request: Request, env: Env): Promise<Response>
       return errorResponse(404, "not_found", `No resolution or meeting matching URN "${urn}"`);
     }
 
+    if ((method === "GET" || method === "HEAD") && env.PAGES_ORIGIN) {
+      const first = path.split("/").filter(Boolean)[0] ?? "";
+      const apiFirst = ["v1", "mcp", "healthz", "openapi.json", ".well-known", "llms.txt"];
+      if (!apiFirst.includes(first) && !first.startsWith("urn")) {
+        const upstreamUrl = new URL(`${path}${url.search}`, env.PAGES_ORIGIN);
+        const headers = new Headers();
+        const accept = request.headers.get("accept");
+        if (accept) headers.set("accept", accept);
+        const upstream = await fetch(upstreamUrl.toString(), { method: method === "HEAD" ? "HEAD" : "GET", headers, redirect: "manual" });
+        const outHeaders = new Headers(upstream.headers);
+        outHeaders.delete("content-encoding");
+        outHeaders.delete("content-length");
+        return new Response(method === "HEAD" ? null : upstream.body, { status: upstream.status, statusText: upstream.statusText, headers: outHeaders });
+      }
+    }
     return errorResponse(404, "not_found", `No route for ${method} ${path}`);
   } catch (e) {
     if (e instanceof RequestValidationError) return errorResponse(400, "invalid_request", e.message);

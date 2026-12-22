@@ -24,6 +24,7 @@ routes = [
 [vars]
 SITE_ORIGIN = "https://www.oimlsmart.org/resolutions"
 BROWSER_ORIGIN = "https://www.oimlsmart.org/resolutions"
+PAGES_ORIGIN = "https://resolutions-evv.pages.dev"
 
 [[d1_databases]]
 binding = "DB"
