@@ -23,3 +23,6 @@ Gemfile.lock
 
 # Root node_modules (scripts that need npm deps)
 node_modules/
+
+# Worker ingest output
+worker/dist/
