@@ -1,0 +1,31 @@
+name = "oiml-resolutions-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-22"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://www.oimlsmart.org/resolutions"
+BROWSER_ORIGIN = "https://www.oimlsmart.org/resolutions"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "oiml-resolutions"
+database_id = "9c20bbce-64f9-466a-a9b1-4a1ace415be7"
+
+routes = [
+  { pattern = "resolutions.oimlsmart.org", custom_domain = true },
+  { pattern = "oimlsmart.org/resolutions/v1/*", zone_name = "oimlsmart.org" },
+  { pattern = "oimlsmart.org/resolutions/mcp", zone_name = "oimlsmart.org" },
+  { pattern = "oimlsmart.org/resolutions/healthz", zone_name = "oimlsmart.org" },
+  { pattern = "oimlsmart.org/resolutions/openapi.json", zone_name = "oimlsmart.org" },
+  { pattern = "oimlsmart.org/resolutions/.well-known/mcp", zone_name = "oimlsmart.org" },
+  { pattern = "oimlsmart.org/resolutions/llms.txt", zone_name = "oimlsmart.org" },
+  { pattern = "oimlsmart.org/resolutions/urn/*", zone_name = "oimlsmart.org" },
+  { pattern = "www.oimlsmart.org/resolutions/v1/*", zone_name = "oimlsmart.org" },
+  { pattern = "www.oimlsmart.org/resolutions/mcp", zone_name = "oimlsmart.org" },
+  { pattern = "www.oimlsmart.org/resolutions/healthz", zone_name = "oimlsmart.org" },
+  { pattern = "www.oimlsmart.org/resolutions/openapi.json", zone_name = "oimlsmart.org" },
+  { pattern = "www.oimlsmart.org/resolutions/.well-known/mcp", zone_name = "oimlsmart.org" },
+  { pattern = "www.oimlsmart.org/resolutions/llms.txt", zone_name = "oimlsmart.org" },
+  { pattern = "www.oimlsmart.org/resolutions/urn/*", zone_name = "oimlsmart.org" },
+]

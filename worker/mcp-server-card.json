@@ -1,0 +1,15 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/registry/server-card-1.json",
+  "name": "oiml-resolutions",
+  "display_name": "OIML Resolutions API",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server over OIML CIML and Conference resolutions and meetings: search resolutions, fetch one resolution and fetch one meeting with agenda, minutes and linked decisions.",
+  "endpoint": "/mcp",
+  "transports": ["streamable-http"],
+  "protocol_versions": ["2025-06-18", "2025-03-26", "2024-11-05"],
+  "tools": ["search_resolutions", "get_resolution", "get_meeting"],
+  "auth": { "status": "not-required-for-read-tools" },
+  "documentation": "https://www.oimlsmart.org/resolutions/",
+  "rights": "Resolution text is published by OIML; see the site notices for terms of use.",
+  "repository": "https://github.com/oimlsmart/resolutions"
+}

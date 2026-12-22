@@ -1,0 +1,57 @@
+name: Deploy Resolutions Worker
+
+# Cloudflare Worker deploy for the resolutions/meetings API + MCP service.
+# Runs worker tests as a gate; skips deploy with a notice when Cloudflare
+# secrets are absent.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/**'
+      - '.github/workflows/deploy-worker.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-resolutions-worker
+  cancel-in-progress: true
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Run Worker tests
+        working-directory: worker
+        run: npm test
+      - name: Check deployment prerequisites
+        id: check
+        env:
+          CF_CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [ "$CF_CONFIGURED" != "true" ]; then
+            echo "::notice::Cloudflare Worker deploy SKIPPED: CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets are not configured."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if grep -q 'REPLACE_WITH' worker/wrangler.toml; then
+            echo "::notice::Cloudflare Worker deploy SKIPPED: worker/wrangler.toml still contains placeholders."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Deploy Worker to Cloudflare
+        if: steps.check.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          workingDirectory: worker
+          command: deploy
