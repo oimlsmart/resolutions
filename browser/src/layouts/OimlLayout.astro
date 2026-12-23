@@ -47,7 +47,8 @@ const SECTIONS = [
 ]
 ---
 
-<ShellBase title={pageTitle} lang={lang}>
+<ShellBase title={pageTitle} lang={lang} externalFonts={false}>
+  <link rel="stylesheet" href={`${basePath}fonts/fonts.css`} slot="head" />
   <link rel="icon" type="image/svg+xml" href={`${basePath}favicon.svg`} slot="head" />
   <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)" href={`${basePath}assets/oiml-logo-icon-light.svg`} slot="head" />
   <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href={`${basePath}assets/oiml-logo-icon-dark.svg`} slot="head" />
