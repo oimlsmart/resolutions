@@ -9,7 +9,7 @@ Resolution data of the *OIML International Committee of Legal Metrology
 https://github.com/metanorma/edoxen[Edoxen format]. Served by a Vue 3 +
 Vite static site under `browser/`.
 
-Live site: `https://oimlsmart.github.io/resolutions-data/` (once deployed).
+Live site: `https://resolutions.oimlsmart.org/`.
 
 == Coverage
 
