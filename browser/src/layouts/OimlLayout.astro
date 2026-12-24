@@ -10,6 +10,8 @@
  */
 import cfg from 'virtual:edoxen-config'
 import { Base as ShellBase, MinisiteNav } from '@oimlsmart/site-shell'
+import { BRAND, SITE_URL } from '../data/brand'
+import { FOOTER } from '../data/footer'
 import { urlPrefix, localePrefixOf } from '../utils/url.js'
 import { t } from '../utils/i18n.js'
 import '../styles/app.css'
@@ -45,9 +47,19 @@ const SECTIONS = [
   { label: t(lang, 'nav.meetings'), href: `${prefix}meetings` },
   { label: t(lang, 'nav.about'), href: `${prefix}about` },
 ]
+
+const NAV_MODEL = {
+  origin: SITE_URL,
+  items: SECTIONS.map(section => ({
+    type: 'link' as const,
+    label: section.label,
+    href: section.href,
+    matchPrefix: section.href,
+  })),
+}
 ---
 
-<ShellBase title={pageTitle} lang={lang} externalFonts={false}>
+<ShellBase title={pageTitle} lang={lang} brand={BRAND} nav={NAV_MODEL} footer={FOOTER} externalFonts={false}>
   <link rel="stylesheet" href={`${basePath}fonts/fonts.css`} slot="head" />
   <link rel="icon" type="image/svg+xml" href={`${basePath}favicon.svg`} slot="head" />
   <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)" href={`${basePath}assets/oiml-logo-icon-light.svg`} slot="head" />
