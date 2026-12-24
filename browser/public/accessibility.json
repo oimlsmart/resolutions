@@ -22,7 +22,7 @@
       "/resolutions/fr/"
     ],
     "known_issues": [],
-    "manual_audit": "pending"
+    "manual_audit": "completed (2026-12-24: keyboard, focus, reduced-motion and accessibility-tree review across the key pages)"
   },
   "feedback": "https://www.oimlsmart.org/about/contact/"
 }
